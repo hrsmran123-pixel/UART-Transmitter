@@ -87,3 +87,28 @@ Understanding the UART frame structure and clock divider calculations was initia
 - 50 MHz clock reference
 - GitHub for documentation
 - Icarus Verilog and GTKWave (for future simulation and waveform testing)
+
+
+## Week 2: Baud Rate Generator
+
+### 1. The Math
+The divider value is calculated using the formula:
+
+`DIVISOR = Clock_Frequency / Baud_Rate`
+
+It determines how many clock cycles are required to generate one UART bit timing pulse.
+
+### 2. Divider Calculations and Simulation Values
+Input clock frequency = 50 MHz.
+
+| Baud Rate | Calculated DIVISOR |
+|---|---:|
+| 9600 | 5208 |
+| 115200 | 434 |
+
+For simulation, I used a smaller divider value of **10** to easily observe the tick pulses.
+
+### 3. Verification
+The baud generator was simulated using Icarus Verilog on EDA Playground. The EPWave waveform was used to observe the clock, reset, and tick signals.
+
+The `tick` signal becomes HIGH for one clock cycle after every DIVISOR clock cycles, confirming the correct operation of the baud generator.
