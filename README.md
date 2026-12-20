@@ -173,7 +173,7 @@ The receiver monitor samples the TX line and reconstructs the transmitted charac
 
 ### Simulation Screenshot
 
-uart_fsm_output.png
+![UART FSM Output](uart_fsm_output.png)
 
 ## What I Learned
 - Understanding and implementing FSM-based designs.
@@ -192,8 +192,6 @@ Understanding the FSM transitions and coordinating baud timing with data transmi
 - Verilog HDL
 - EDA Playground
 - Icarus Verilog
-- GTKWave (optional)
-- GitHub
 
 ## Conclusion
 This week helped me understand how UART serial transmission works and how FSMs can be used to control hardware communication. I also gained practical experience in writing Verilog RTL, creating testbenches, and verifying serial data transmission.
