@@ -112,3 +112,88 @@ For simulation, I used a smaller divider value of **10** to easily observe the t
 The baud generator was simulated using Icarus Verilog on EDA Playground. The EPWave waveform was used to observe the clock, reset, and tick signals.
 
 The `tick` signal becomes HIGH for one clock cycle after every DIVISOR clock cycles, confirming the correct operation of the baud generator.
+
+# Week 3: UART Transmitter Using FSM
+
+## Project Overview
+This week, I worked on designing and implementing a UART transmitter using Verilog HDL. I used a Finite State Machine (FSM) to control the transmission of serial data and created a testbench to verify its functionality.
+
+## What I Built
+- Designed a UART transmitter using four FSM states: IDLE, START, DATA, and STOP.
+- Added a `start` input to initiate data transmission.
+- Added a `busy` output to indicate when the transmitter is active.
+- Implemented a 10-bit shift register containing:
+  - 1 Start bit (0)
+  - 8 Data bits (LSB first)
+  - 1 Stop bit (1)
+- Implemented a 3-bit counter to track the transmission of 8 data bits.
+- Used a baud tick signal to control transmission timing.
+- Created a testbench to generate clock and reset signals.
+- Implemented a receiver monitor to sample the serial TX line and reconstruct transmitted bytes.
+- Tested consecutive transmission of the word **HELLO**.
+
+## Files Included
+
+| File | Description |
+|---|---|
+| `uart_tx.v` | Synthesizable UART transmitter RTL |
+| `tb_uart_tx.v` | Testbench for simulation and verification |
+
+## UART Frame Format
+
+Each UART frame consists of 10 bits:
+
+| Start Bit | Data Bits | Stop Bit |
+|---|---|---|
+| 0 | 8 bits (LSB first) | 1 |
+
+## Baud Rate Configuration
+
+- Clock frequency: 50 MHz (target hardware)
+- Target baud rate: 9600
+- Clock cycles per bit: Approximately 5208
+- Simulation clock period: 10 ns
+- Simulation interval: 16 clock cycles per bit (for faster simulation)
+
+## Simulation Results
+
+The testbench was designed to transmit five ASCII characters:
+
+| Character | ASCII (Hex) |
+|---|---|
+| H | 48 |
+| E | 45 |
+| L | 4C |
+| L | 4C |
+| O | 4F |
+
+The receiver monitor samples the TX line and reconstructs the transmitted characters.
+
+**Expected output:** `HELLO`
+
+### Simulation Screenshot
+
+uart_fsm_output.png
+
+## What I Learned
+- Understanding and implementing FSM-based designs.
+- Managing state transitions in UART communication.
+- Using shift registers for serial data transmission.
+- Understanding LSB-first data transmission.
+- Using counters to track transmitted bits.
+- Understanding baud tick generation and timing.
+- Writing testbenches for hardware verification.
+- Sampling serial data and reconstructing bytes.
+
+## Challenges Faced
+Understanding the FSM transitions and coordinating baud timing with data transmission were challenging. I approached these problems by dividing the transmitter into four states and using a shift register, bit counter, and baud tick signal.
+
+## Tools Used
+- Verilog HDL
+- EDA Playground
+- Icarus Verilog
+- GTKWave (optional)
+- GitHub
+
+## Conclusion
+This week helped me understand how UART serial transmission works and how FSMs can be used to control hardware communication. I also gained practical experience in writing Verilog RTL, creating testbenches, and verifying serial data transmission.
