@@ -195,3 +195,50 @@ Understanding the FSM transitions and coordinating baud timing with data transmi
 
 ## Conclusion
 This week helped me understand how UART serial transmission works and how FSMs can be used to control hardware communication. I also gained practical experience in writing Verilog RTL, creating testbenches, and verifying serial data transmission.
+
+# Week 4: UART Receiver (RX) & Loopback Simulation
+
+## Project Overview
+This week, I developed a UART Receiver using Verilog and connected it with my UART Transmitter to perform a loopback simulation.
+
+The goal was to transmit serial data, receive it, and verify that both values matched.
+
+## What I Built
+- Designed the UART Receiver (`uart_rx.v`).
+- Implemented an FSM with IDLE, START, DATA, and STOP states.
+- Used 16× oversampling and mid-bit sampling.
+- Added framing error detection.
+- Connected TX and RX for loopback simulation.
+- Created a testbench (`tb_uart_loopback.v`) to verify data reception.
+
+## Simulation Results
+
+- **Transmitted Data:** `0x41`
+- **Received Data:** `0x41`
+- **ASCII Character:** `A`
+- **Status:** PASS – Data received correctly!
+
+![UART Loopback Result](uart_loopback_result.png)
+
+## Files Included
+
+| File | Description |
+|---|---|
+| `uart_tx.v` | UART Transmitter |
+| `uart_rx.v` | UART Receiver |
+| `tb_uart_loopback.v` | Loopback Testbench |
+
+## Tools Used
+- Verilog HDL
+- EDA Playground
+- Icarus Verilog
+
+## Key Learnings
+- UART serial communication
+- FSM-based receiver design
+- 16× oversampling and mid-bit sampling
+- TX-RX integration and loopback testing
+- Testbench-based verification
+
+## Conclusion
+Successfully completed the UART Receiver and Loopback Simulation. The receiver correctly received the transmitted byte `0x41` (ASCII `A`), and the testbench confirmed a PASS result.
